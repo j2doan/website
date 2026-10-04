@@ -6,8 +6,6 @@ import { ThinkingOrb } from 'thinking-orbs'
 import { projects } from '../../content/projects'
 import { useAppStore } from '../../store/useAppStore'
 import { orbitState, updateOrbits } from '../regions/positions'
-import { AudioManager } from '../../audio/AudioManager'
-import { SFX } from '../../audio/AudioConfig'
 import { openProject } from '../TransitionManager'
 import { PROJECT_ORB_STATES } from '../../config/orb'
 
@@ -111,7 +109,6 @@ export function ProjectOrbits() {
             onPointerOver={(e) => {
               if (view === 'detail' || loadPhase !== 'access') return
               e.stopPropagation()
-              AudioManager.playSfx(SFX.orbHover)
             }}
             onClick={(e) => {
               e.stopPropagation()

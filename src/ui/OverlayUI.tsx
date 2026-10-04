@@ -2,7 +2,6 @@ import { HUD } from './HUD'
 import { SectionInfo } from './SectionTitle'
 import { NavOrbit } from './NavOrbit'
 import { ProjectPanel } from './ProjectPanel'
-import { SystemPanel } from './SystemPanel'
 
 export function OverlayUI() {
   return (
@@ -11,7 +10,6 @@ export function OverlayUI() {
       <SectionInfo />
       <NavOrbit />
       <ProjectPanel />
-      <SystemPanel />
     </div>
   )
 }

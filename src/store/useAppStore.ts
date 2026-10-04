@@ -12,14 +12,9 @@ export interface AppState {
   view: View
   activeProjectId: string | null
   quality: QualitySettings
-  /** Audio volumes from 0..1; zero mutes the category. */
-  bgmVolume: number
-  sfxVolume: number
   setLoadPhase: (phase: LoadPhase) => void
   setSection: (section: SectionId) => void
   setView: (view: View, projectId?: string | null) => void
-  setBgmVolume: (volume: number) => void
-  setSfxVolume: (volume: number) => void
 }
 
 const initialQuality = detectQuality()
@@ -32,8 +27,6 @@ export const useAppStore = create<AppState>()(
       view: 'overview',
       activeProjectId: null,
       quality: initialQuality,
-      bgmVolume: 0,
-      sfxVolume: 0,
       setLoadPhase: (loadPhase) => set({ loadPhase }),
       // Passive camera sampling must not close an active project.
       setSection: (section) =>
@@ -43,16 +36,11 @@ export const useAppStore = create<AppState>()(
             : { section, view: 'overview', activeProjectId: null },
         ),
       setView: (view, projectId = null) => set({ view, activeProjectId: projectId }),
-      setBgmVolume: (bgmVolume) => set({ bgmVolume }),
-      setSfxVolume: (sfxVolume) => set({ sfxVolume }),
     }),
     {
       name: 'portfolio-prefs',
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({
-        bgmVolume: s.bgmVolume,
-        sfxVolume: s.sfxVolume,
-      }),
+      partialize: () => ({}),
     },
   ),
 )

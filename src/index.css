@@ -30,6 +30,7 @@ body,
 
 html {
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -37,6 +38,7 @@ body {
   color: var(--ink);
   font-family: var(--font-ui);
   overflow: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -267,13 +269,11 @@ canvas {
   top: 0.02em;
   left: 0.08em;
   z-index: 0;
-  font-size: clamp(7rem, 18vw, 11rem);
-  font-weight: 800;
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  width: clamp(7rem, 18vw, 11rem);
+  height: clamp(7rem, 18vw, 11rem);
   color: rgba(92, 200, 255, 0.06);
   user-select: none;
+  pointer-events: none;
 }
 
 .section-info__head {
@@ -288,7 +288,7 @@ canvas {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.42em;
+  letter-spacing: 0.12em;
   color: var(--cyan);
   text-shadow: 0 0 16px rgba(92, 200, 255, 0.5);
   margin-bottom: 10px;
@@ -350,11 +350,15 @@ canvas {
 }
 
 .section-info__origin {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.72;
   color: var(--ink);
-  max-width: 44ch;
+  max-width: 100%;
+}
+
+.section-info__origin p + p {
+  margin-top: 1.05em;
 }
 
 .section-info__tagline {
@@ -431,6 +435,10 @@ canvas {
   letter-spacing: 0.16em;
   color: var(--ink-faint);
   text-transform: uppercase;
+}
+
+.section-info__publication-link {
+  margin-top: 12px;
 }
 
 .section-info__bullets {
@@ -690,13 +698,12 @@ canvas {
   transition: color 0.3s ease;
 }
 
-.nav-orbit__index {
-  min-width: 30px;
-  text-align: right;
-  opacity: 1;
-  font-size: 10px;
-  line-height: 1;
-  transition: color 0.3s ease;
+.nav-orbit__mobile-label {
+  display: none;
+}
+
+.nav-orbit__icon {
+  flex: 0 0 auto;
 }
 
 /* ---------------- Project panel ---------------- */
@@ -2244,10 +2251,6 @@ canvas {
     width: 98px;
   }
 
-  .nav-orbit__index {
-    min-width: 22px;
-  }
-
   /* Keep the section panel centered while leaving room for navigation controls. */
   .section-info {
     top: 7.5%;
@@ -2337,6 +2340,117 @@ canvas {
 @media (max-height: 620px) {
   .section-info {
     max-height: none;
+  }
+}
+
+/* ---------------- Narrow mobile navigation ---------------- */
+
+@media (max-width: 720px) {
+  :root {
+    --nav-reserve: 0px;
+  }
+
+  .nav-orbit {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 66px;
+    pointer-events: none;
+  }
+
+  .nav-orbit__list {
+    width: 100%;
+    max-height: none;
+    min-height: 66px;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 5px max(4px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+    border-top: 1px solid rgba(232, 236, 244, 0.2);
+    background: rgba(7, 7, 7, 0.96);
+    scrollbar-width: none;
+  }
+
+  .nav-orbit__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-orbit__item {
+    flex: 1 1 0;
+    min-width: 0;
+    width: calc(100% / 7);
+    min-height: 52px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 5px;
+    border-radius: 0;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .nav-orbit__item::before {
+    top: auto;
+    right: auto;
+    display: none;
+  }
+
+  .nav-orbit__item.is-active {
+    background: rgba(232, 236, 244, 0.1);
+    box-shadow: inset 0 2px 0 var(--cyan);
+    color: var(--cyan);
+  }
+
+  .nav-orbit__label {
+    display: none;
+  }
+
+  .nav-orbit__mobile-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(5px, 1.8vw, 7.2px);
+    font-weight: 700;
+    letter-spacing: clamp(0.01em, 0.15vw, 0.08em);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .section-info {
+    top: 72px;
+    right: 28px;
+    bottom: 88px;
+    left: 28px;
+    width: auto;
+    padding: 26px 18px 28px 30px;
+    transform-origin: 50% 50%;
+  }
+
+  .section-info__backdrop {
+    top: 72px;
+    right: 20px;
+    bottom: 88px;
+    left: 34px;
+    width: auto;
+    transform-origin: 50% 50%;
+  }
+
+  .section-info__content {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .section-stepper {
+    margin-top: 24px;
+    padding-bottom: 4px;
+  }
+
+  .section-stepper__button {
+    min-height: 46px;
   }
 }
 

@@ -3,8 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { projects } from '../content/projects'
 import { useAppStore } from '../store/useAppStore'
 import { CATEGORY_LABEL } from './meta'
-import { AudioManager } from '../audio/AudioManager'
-import { SFX } from '../audio/AudioConfig'
 import { BackArrowIcon } from './icons'
 import { ProjectArtworkCard, useArtworkPlacement } from './ProjectArtworkCard'
 import { rich } from './RichText'
@@ -26,7 +24,6 @@ export function ProjectPanel() {
   }, [open, project?.id])
 
   const close = () => {
-    AudioManager.playSfx(SFX.orbExit)
     setView('overview')
   }
 

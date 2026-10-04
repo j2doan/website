@@ -12,6 +12,7 @@ import { SECTION_META, CATEGORY_LABEL } from './meta'
 import { rich } from './RichText'
 import { SECTION_ORDER } from '../config/sections'
 import { acquireTransitionLock } from '../three/transitionLock'
+import { SectionIcon } from './icons'
 
 function SectionStepper({ section }: { section: SectionId }) {
   const index = SECTION_ORDER.indexOf(section)
@@ -63,7 +64,11 @@ function SectionBody({ section }: { section: SectionId }) {
     case 'profile':
       return (
         <div className="section-info__body-content">
-          <p className="section-info__origin">{rich(profile.origin)}</p>
+          <div className="section-info__origin">
+            {profile.origin.trim().split(/\n\s*\n/).map((paragraph) => (
+              <p key={paragraph}>{rich(paragraph.trim())}</p>
+            ))}
+          </div>
           <div className="section-info__chips section-info__chips--profile">
             <div className="section-info__chip-row">
               {profile.tags.map((tag) => (
@@ -99,6 +104,16 @@ function SectionBody({ section }: { section: SectionId }) {
               <div className="section-info__entry-sub">
                 {p.status} · {p.venue}
               </div>
+              {p.url && (
+                <a
+                  className="project-panel__link section-info__publication-link"
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  VIEW PAPER
+                </a>
+              )}
             </div>
           ))}
         </div>
@@ -229,12 +244,12 @@ export function SectionInfo() {
           initial={false}
           animate={infoControls}
         >
-          <span className="section-info__ghost" aria-hidden="true">
-            {meta.index}
-          </span>
+          <SectionIcon section={section} size={180} className="section-info__ghost" />
           <div className="section-info__content">
             <div className="section-info__head">
-              <span className="section-info__index">{meta.index}</span>
+              <span className="section-info__index">
+                <SectionIcon section={section} size={16} />
+              </span>
               <h2 className="section-info__title">{meta.title}</h2>
             </div>
             <div className="section-info__rule" aria-hidden="true" />

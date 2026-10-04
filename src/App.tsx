@@ -7,10 +7,8 @@ import { useScrollStepper } from './hooks/useScrollStepper'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import { usePortraitGate } from './hooks/usePortraitGate'
 import { useEmergenceSequence } from './hooks/useEmergenceSequence'
-import { useAudioUnlock, useBgmFadeIn } from './audio/useAudio'
 import { installClickPulse } from './fx/clickPulse'
 import { useAppStore } from './store/useAppStore'
-import { AudioManager } from './audio/AudioManager'
 import { preloadImages } from './loader/preloadAssets'
 
 // Load the 3D scene separately so the application shell stays lightweight.
@@ -31,23 +29,19 @@ function supportsWebGL(): boolean {
 export default function App() {
   const [webgl] = useState(supportsWebGL)
   const [sceneReady, setSceneReady] = useState(false)
-  const [audioReady, setAudioReady] = useState(false)
   const [assetsReady, setAssetsReady] = useState(false)
   const portrait = usePortraitGate()
   const loadPhase = useAppStore((s) => s.loadPhase)
   const emergence = useEmergenceSequence()
-  const gateOpen = sceneReady && audioReady && assetsReady
+  const gateOpen = sceneReady && assetsReady
 
   useScrollStepper()
   useKeyboardShortcuts()
-  useAudioUnlock()
-  useBgmFadeIn()
 
   useEffect(() => installClickPulse(), [])
 
   useEffect(() => {
     void preloadImages().then(() => setAssetsReady(true))
-    void AudioManager.preloadSfx().then(() => setAudioReady(true))
   }, [])
 
   useEffect(() => {

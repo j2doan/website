@@ -2,12 +2,8 @@ export type QualityTier = 'high' | 'medium' | 'low'
 
 export interface QualitySettings {
   tier: QualityTier
-  particleCount: number
-  innerParticleCount: number
   dpr: number
   bloom: boolean
-  starsCount: number
-  oceanCells: number
   reducedMotion: boolean
 }
 
@@ -28,34 +24,22 @@ export function detectQuality(): QualitySettings {
     case 'low':
       return {
         tier,
-        particleCount: 32000,
-        innerParticleCount: 1600,
         dpr: 1,
         bloom: false,
-        starsCount: 1200,
-        oceanCells: 88,
         reducedMotion,
       }
     case 'medium':
       return {
         tier,
-        particleCount: 66000,
-        innerParticleCount: 2600,
         dpr: 1.25,
         bloom: true,
-        starsCount: 2400,
-        oceanCells: 120,
         reducedMotion,
       }
     default:
       return {
         tier,
-        particleCount: 120000,
-        innerParticleCount: 4000,
         dpr: 1.5,
         bloom: true,
-        starsCount: 4000,
-        oceanCells: 144,
         reducedMotion,
       }
   }

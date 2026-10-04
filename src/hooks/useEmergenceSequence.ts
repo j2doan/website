@@ -5,7 +5,7 @@ import { useAppStore, type LoadPhase } from '../store/useAppStore'
 // useEmergenceSequence
 //
 // Cinematic introduction of the hero's emergence sequence:
-// after START the scene opens in CHAOS (particles scattered), then advances
+// after START the scene opens in CHAOS, then advances
 // FORMATION -> ACTIVATION -> ACCESS on a timer. Any pointer/key gesture during
 // the sequence skips straight to ACCESS so impatient visitors aren't held up.
 // ---------------------------------------------------------------------------

@@ -1,9 +1,7 @@
 import { useEffect } from 'react'
-import { SECTION_ORDER, useAppStore } from '../store/useAppStore'
+import { useAppStore } from '../store/useAppStore'
 import { clamp01, scrollState } from '../scroll/scroll'
 import { isTransitionLocked } from '../three/transitionLock'
-import { AudioManager } from '../audio/AudioManager'
-import { SFX } from '../audio/AudioConfig'
 
 // Let elements with their own working vertical scroller consume the wheel
 // instead of treating that input as section navigation.
@@ -30,13 +28,9 @@ export function useScrollStepper() {
   useEffect(() => {
     if (loadPhase !== 'access') return
 
-    // Move through the section timeline and play feedback when a boundary is
-    // crossed.
+    // Move through the section timeline as the user scrolls or uses arrows.
     const stepSection = (delta: number) => {
-      const prev = Math.round(scrollState.target * (SECTION_ORDER.length - 1))
       scrollState.target = clamp01(scrollState.target + delta)
-      const next = Math.round(scrollState.target * (SECTION_ORDER.length - 1))
-      if (next !== prev) AudioManager.playSfx(SFX.section)
     }
 
     const onWheel = (e: WheelEvent) => {

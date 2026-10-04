@@ -4,8 +4,6 @@ import { SECTION_ORDER, useAppStore } from '../store/useAppStore'
 import { scrollState } from '../scroll/scroll'
 import { orbitState } from './regions/positions'
 import { acquireTransitionLock } from './transitionLock'
-import { AudioManager } from '../audio/AudioManager'
-import { SFX } from '../audio/AudioConfig'
 
 export interface CameraPose {
   position: THREE.Vector3
@@ -20,7 +18,6 @@ export function transitionToSection(index: number): void {
   useAppStore.getState().setView('overview')
   useAppStore.getState().setSection(SECTION_ORDER[index])
   scrollState.target = index / (SECTION_ORDER.length - 1)
-  AudioManager.playSfx(SFX.section)
 }
 
 /**
@@ -30,7 +27,6 @@ export function transitionToSection(index: number): void {
  */
 export function openProject(projectId: string): void {
   if (!acquireTransitionLock()) return
-  AudioManager.playSfx(SFX.orbSelect)
   useAppStore.getState().setView('detail', projectId)
 }
 

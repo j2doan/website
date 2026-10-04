@@ -48,6 +48,7 @@ export interface PublicationEntry {
   title: string
   status: string
   venue: string
+  url?: string
 }
 
 export interface SkillGroup {

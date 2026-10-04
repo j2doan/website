@@ -4,7 +4,8 @@ export const publications: PublicationEntry[] = [
   {
     id: 'publication-one',
     title: 'Structured Machine Theory of Mind from Agent Trajectories (Co-Author)',
-    status: 'UNDER REVIEW',
+    status: 'ACCEPTED',
     venue: 'Transactions on Machine Learning Research (TMLR)',
+    url: 'https://openreview.net/forum?id=PfSNLg0zcK',
   },
 ]
