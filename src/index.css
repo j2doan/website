@@ -2420,6 +2420,11 @@ canvas {
     white-space: nowrap;
   }
 
+  .nav-orbit__mobile-label.is-long {
+    font-size: clamp(4.5px, 1.55vw, 6.4px);
+    letter-spacing: 0;
+  }
+
   .section-info {
     top: 72px;
     right: 28px;

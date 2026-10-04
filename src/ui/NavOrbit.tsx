@@ -29,7 +29,10 @@ export function NavOrbit() {
           >
             <SectionIcon section={s} className="nav-orbit__icon" />
             <span className="nav-orbit__label">{SECTION_META[s].title}</span>
-            <span className="nav-orbit__mobile-label" aria-hidden="true">
+            <span
+              className={`nav-orbit__mobile-label${SECTION_META[s].title.length > 10 ? ' is-long' : ''}`}
+              aria-hidden="true"
+            >
               {SECTION_META[s].title}
             </span>
           </button>
