@@ -162,17 +162,6 @@ export const SECTIONS: SectionDef[] = [
 /** Ordered ids — drives nav, camera interpolation, scroll mapping. */
 export const SECTION_ORDER: SectionId[] = SECTIONS.map((s) => s.id)
 
-export const SECTION_COUNT = SECTIONS.length
-
-export function getSectionIndex(id: SectionId): number {
-  return SECTION_ORDER.indexOf(id)
-}
-
 export function formatSectionIndex(position: number): string {
   return String(position).padStart(2, '0')
-}
-
-/** Keyboard shortcut key for a section, derived from registry order (0..n). */
-export function sectionShortcutKey(position: number): string {
-  return String(position)
 }

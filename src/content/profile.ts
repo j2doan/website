@@ -18,7 +18,7 @@ export const profile: Profile = {
 `,
   creditsNote: 'All third-party media credits are listed in the source files (credits.txt)',
   contact: [
-    { label: 'LINKEDIN', url: 'linkedin.com/in/jacob-doan-9b61ba35a' },
-    { label: 'GITHUB', url: 'github.com/j2doan' },
+    { label: 'LINKEDIN', url: 'https://linkedin.com/in/jacob-doan-9b61ba35a' },
+    { label: 'GITHUB', url: 'https://github.com/j2doan' },
   ],
 }

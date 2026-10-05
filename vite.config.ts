@@ -15,7 +15,7 @@ export default defineConfig({
             '@react-three/postprocessing',
             'postprocessing',
           ],
-          motion: ['gsap', 'framer-motion'],
+          motion: ['framer-motion'],
         },
       },
     },

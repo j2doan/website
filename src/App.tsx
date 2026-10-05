@@ -2,10 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { OverlayUI } from './ui/OverlayUI'
 import { Fallback } from './ui/Fallback'
-import { RotateScreen } from './ui/RotateScreen'
 import { useScrollStepper } from './hooks/useScrollStepper'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
-import { usePortraitGate } from './hooks/usePortraitGate'
 import { useEmergenceSequence } from './hooks/useEmergenceSequence'
 import { installClickPulse } from './fx/clickPulse'
 import { useAppStore } from './store/useAppStore'
@@ -30,7 +28,6 @@ export default function App() {
   const [webgl] = useState(supportsWebGL)
   const [sceneReady, setSceneReady] = useState(false)
   const [assetsReady, setAssetsReady] = useState(false)
-  const portrait = usePortraitGate()
   const loadPhase = useAppStore((s) => s.loadPhase)
   const emergence = useEmergenceSequence()
   const gateOpen = sceneReady && assetsReady
@@ -62,9 +59,7 @@ export default function App() {
 
   return (
     <div className="app">
-      {portrait ? (
-        <RotateScreen />
-      ) : webgl ? (
+      {webgl ? (
         <>
             <Suspense fallback={null}>
               <Scene onReady={() => setSceneReady(true)} />
