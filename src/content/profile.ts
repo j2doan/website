@@ -11,9 +11,9 @@ export const profile: Profile = {
 
   Hello, my name is Jacob.
 
-  I am a data scientist interested in the intersection of Explainable AI, Human-Computer Interaction, and Perceptual Encoding. I believe the value of information is determined not only by what it contains, but by how effectively it can be understood.
+  I am a data scientist interested in the intersection of Human-Computer Interaction, Visual Design, and Perceptual Encoding. I believe the value of information is determined not only by what it contains, but by how effectively it can be understood.
 
-  My research focuses on the representation and communication of complex, high-dimensional information underlying AI decisions. I am particularly interested in adaptive visual systems that optimize how this information is communicated and perceived, with the goal of enabling humans to better understand, evaluate, and supervise complex AI systems.
+  My research focuses on measuring whether visual design choices help people perceive and comprehend information, using controlled experiments and predictive modeling to test how much structure good design requires. My goal is to find the balance between designer intuition and rule-based design, so that complex data and model outputs are communicated accurately and with less effort.
 
 `,
   creditsNote: 'All third-party media credits are listed in the source files (credits.txt)',
