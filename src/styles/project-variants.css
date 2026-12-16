@@ -1,0 +1,7 @@
+@import './project-panel-detail.css';
+
+@media (max-height: 560px) {
+  .project-panel .art-card--compact .art-card__art {
+    aspect-ratio: 21 / 6;
+  }
+}

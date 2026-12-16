@@ -1,0 +1,68 @@
+.pgl__qrfull {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  text-align: inherit;
+}
+.qr-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.92);
+  pointer-events: auto;
+  animation: qr-fade 0.15s linear;
+}
+@keyframes qr-fade { from { opacity: 0; } to { opacity: 1; } }
+.qr-dialog__box {
+  --qr: max(200px, min(640px, calc(100vw - 24px), calc(100dvh - 24px - 56px - 12px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: var(--qr);
+  margin: auto;
+  color: #f2f2f2;
+}
+.qr-dialog__head { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; align-content: center; column-gap: 8px; height: 56px; text-align: left; }
+.qr-dialog__title { grid-column: 1; margin: 0; font: 900 italic 24px / 1.1 var(--font-display, sans-serif); color: #f2f2f2; white-space: nowrap; }
+.qr-dialog__host { grid-column: 1; margin: 0; font: 500 16px / 1.2 var(--font-mono, monospace); color: #d6d6d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qr-dialog__img {
+  display: block;
+  width: var(--qr);
+  aspect-ratio: 1;
+  background: #fff;
+}
+.qr-dialog__close {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.qr-dialog__close:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+@media (max-width: 1179px) {
+  .qr-dialog { background: #070707; }
+}
+@media (max-height: 500px) {
+  .qr-dialog { padding: 8px; }
+  .qr-dialog__box { --qr: max(200px, min(640px, calc(100vw - 16px), calc(100dvh - 16px - 48px - 12px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)))); }
+  .qr-dialog__head { height: 48px; }
+  .qr-dialog__host { display: none; }
+  .qr-dialog__title { grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .qr-dialog { animation: none; } }
+@media all { .qr-dialog.is-calm { animation: none; } }

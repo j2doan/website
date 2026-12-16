@@ -1,0 +1,239 @@
+.overlay .section-info-stage.section-info-stage:has(.pe)::before {
+  display: none;
+}
+
+.overlay .section-info-stage.section-info-stage:has(.pe) .section-info__backdrop {
+  display: none;
+}
+
+.overlay[data-shell] .section-info-stage.section-info-stage.section-info-stage:has(.pe) .section-info.section-info {
+  inset: 0 var(--nav-safe-right) var(--nav-safe-bottom) var(--nav-safe-left);
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  box-shadow: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding: 0;
+  overflow: visible;
+  border-color: transparent;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.pe {
+  position: absolute;
+  inset: 0;
+}
+
+.pe__col {
+  position: absolute;
+  left: calc(48px + 7vw);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(36rem, 48%);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  pointer-events: auto;
+}
+
+.pe__rail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  transform: rotate(-4deg);
+  transform-origin: 0 50%;
+}
+
+.pe__node {
+  position: relative;
+  padding: 4px 0 14px 66px;
+  min-height: 44px;
+}
+
+.pe__rail::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(242, 242, 242, 0.85), rgba(242, 242, 242, 0.3));
+}
+
+.pe__marker {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 24px);
+  width: 34px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0a0a;
+  font: 700 12px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  background: #f2f2f2;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+.pe__card {
+  width: min(27rem, 100%);
+  position: relative;
+  isolation: isolate;
+  padding: 28px 34px 26px 46px;
+  color: #0a0a0a;
+}
+
+.pe__card::before,
+.pe__row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-9deg);
+  box-shadow: 10px 10px 0 #000;
+}
+
+.pe__card::before {
+  background: #f0f0f0;
+  animation: pe-wipe var(--dur-quick) var(--ease-out) both;
+}
+
+@keyframes pe-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.overlay[data-motion='paused'] .pe__card::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pe__card::before { animation: none; } }
+
+.pe__exp {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #0a0a0a;
+}
+
+.pe__school {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pe__degree {
+  margin: 12px 0 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.pe__degree-line {
+  display: block;
+}
+
+.pe__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(27rem, 100%);
+  min-height: 52px;
+  margin-top: 4px;
+  padding: 0 26px;
+  align-items: center;
+  border: 0;
+  position: relative;
+  isolation: isolate;
+  background: none;
+  color: #d0d0d0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pe__row::before {
+  background: rgba(22, 22, 22, 0.94);
+}
+
+.pe__row {
+  text-align: left;
+}
+
+.pe__row > span:last-child:not(:first-child) {
+  flex: none;
+  white-space: nowrap;
+}
+
+.pe__row:is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+.pe__row:is(:hover, :focus-visible)::before {
+  background: rgba(46, 46, 46, 0.96);
+}
+
+.pe__row--tbc {
+  color: #9a9a9a;
+  cursor: default;
+}
+
+.pe__row--tbc::before,
+.pe__row--tbc:hover::before {
+  background: rgba(22, 22, 22, 0.7);
+}
+
+.pe__row--tbc:hover {
+  color: #9a9a9a;
+}
+
+@media (max-width: 720px) {
+  .pe__card { padding: 26px 18px 24px 34px; }
+  .pe__col {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 60px;
+    transform: none;
+    width: auto;
+    gap: 16px;
+    padding: 32px 0 8px;
+    background: linear-gradient(to top, #070707 82%, transparent);
+  }
+}
+
+.sx-body--education .sx-ghost {
+  display: none;
+}
+
+.overlay .section-info-stage.section-info-stage:has(.pe) .section-info__content {
+  min-height: 100%;
+}
+
+@media (max-width: 1179px), (max-height: 650px), (min-aspect-ratio: 5/2) and (max-height: 680px) {
+  .overlay .section-info-stage.section-info-stage:has(.pe) .section-stepper {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

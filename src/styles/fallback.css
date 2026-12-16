@@ -1,0 +1,130 @@
+.fallback {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--sp-7) var(--sp-4);
+}
+
+.fallback__col {
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+
+.fallback h1 {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-wide);
+  line-height: var(--lh-tight);
+}
+
+.fallback h2 {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+}
+
+.fallback h3 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+}
+
+.fallback section {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+.fallback p,
+.fallback ul {
+  margin-top: var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+.fallback strong {
+  color: var(--text-1);
+  font-weight: var(--fw-medium);
+}
+
+.fallback header .fb-meta {
+  margin-top: var(--sp-3);
+}
+
+.fallback__notice {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  margin-top: var(--sp-5);
+}
+
+.fallback .fb-sub {
+  margin-top: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+
+.fallback .fb-meta {
+  margin-top: var(--sp-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.fallback .fb-note {
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+
+.fb-entry {
+  margin-top: var(--sp-6);
+}
+
+.fb-entry h3 {
+  margin-top: var(--sp-2);
+  color: var(--text-1);
+}
+
+.fb-tags,
+.fb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+}
+
+.fb-tags li {
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.fb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-decoration: none;
+}
+
+.fb-link:hover {
+  background: var(--surface-2);
+}

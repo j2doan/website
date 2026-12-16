@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
+import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useAppStore } from '../../store/useAppStore'
+import { BEATS, easeInOutSine, intro, ramp, smooth } from '../introClock'
 
 const FLOOR_Y = -17.25
 const CEILING_Y = 58
@@ -8,6 +10,30 @@ const HALF_WIDTH = 144
 const HALF_DEPTH = 144
 const CENTRAL_CLEAR_RADIUS = 60
 const CENTRAL_CLEAR_AXIS = 36
+const MAX_REACH = 300
+
+const VERTEX = `
+varying float vD;
+void main() {
+  vD = length(position.xz) + (position.y + 17.25) * 0.6;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`
+const FRAGMENT = `
+uniform vec3 uColor;
+uniform float uOpacity;
+uniform float uReach;
+uniform float uFront;
+varying float vD;
+void main() {
+  float edge = uReach - vD;
+  float drawn = smoothstep(0.0, 14.0, edge);
+  float front = exp(-pow((edge - 6.0) / 9.0, 2.0)) * uFront;
+  float a = uOpacity * (drawn + front * 7.0);
+  if (a < 0.001) discard;
+  gl_FragColor = vec4(uColor, a);
+}
+`
 
 function addSegment(vertices: number[], a: [number, number, number], b: [number, number, number]) {
   vertices.push(...a, ...b)
@@ -29,7 +55,6 @@ export function GridMatrix() {
     const zStart = -HALF_DEPTH + zStep * 0.5
     const zEnd = zStart + zStep * (zDivisions - 1)
 
-    // Vertical columns rise from the floor at every X/Z grid intersection.
     for (let xi = 0; xi < xDivisions; xi++) {
       const x = xStart + xi * xStep
       for (let zi = 0; zi < zDivisions; zi++) {
@@ -39,7 +64,6 @@ export function GridMatrix() {
       }
     }
 
-    // Horizontal cross-lines connect the columns on every Y plane in both axes.
     for (let yi = 1; yi < heightLevels; yi++) {
       const y = FLOOR_Y + yi * heightStep
       for (let zi = 0; zi < zDivisions; zi++) {
@@ -57,11 +81,16 @@ export function GridMatrix() {
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3))
 
-    const material = new THREE.LineBasicMaterial({
-      color: '#687078',
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: new THREE.Color('#687078') },
+        uOpacity: { value: 0.055 },
+        uReach: { value: 1e5 },
+        uFront: { value: 0 },
+      },
+      vertexShader: VERTEX,
+      fragmentShader: FRAGMENT,
       transparent: true,
-      opacity: 0.055,
-      fog: false,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     })
@@ -71,6 +100,22 @@ export function GridMatrix() {
     lines.frustumCulled = false
     return lines
   }, [xDivisions, zDivisions, heightLevels])
+
+  useFrame(() => {
+    const u = (grid.material as THREE.ShaderMaterial).uniforms
+    if (intro.mode === 'plain' || intro.t > BEATS.end) {
+      if (u.uReach.value !== 1e5) {
+        u.uReach.value = 1e5
+        u.uFront.value = 0
+        u.uOpacity.value = 0.055
+      }
+      return
+    }
+    const p = ramp(intro.t, BEATS.gridStart, BEATS.gridEnd)
+    u.uOpacity.value = 0.055 * (1 + 7 * (1 - smooth(ramp(intro.t, BEATS.gridEnd, BEATS.end))))
+    u.uReach.value = p <= 0 ? -1e3 : 20 + easeInOutSine(p) * (MAX_REACH - 20)
+    u.uFront.value = p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p)
+  })
 
   return <primitive object={grid} />
 }

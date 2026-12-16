@@ -4,6 +4,8 @@ export const scrollState = {
   sectionIndex: 0,
 }
 
-export function clamp01(value: number): number {
-  return value < 0 ? 0 : value > 1 ? 1 : value
+export const scrollJump = { active: false, from: 0, to: 0, u: 0, e: 0, dur: 1 }
+
+export function visualProgress(): number {
+  return scrollJump.active ? scrollState.target : scrollState.current
 }

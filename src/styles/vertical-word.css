@@ -1,0 +1,28 @@
+.vword {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  transform-origin: 0 100%;
+  transform: translate(0.06em, 0) rotate(-90deg) translate(0, 100%);
+  white-space: nowrap;
+  font: italic 900 100px / 0.8 var(--font-display);
+  letter-spacing: var(--ls-display);
+  color: rgba(255, 255, 255, 0.5);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .vword {
+    display: none;
+  }
+}
+
+/* position: fixed must not be re-anchored by the page entrance transform. */
+.sx-body > :is(.pe, .pgl) {
+  animation: none !important;
+  transform: none !important;
+}

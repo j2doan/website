@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.section-info :focus-visible,
+.project-panel :focus-visible,
+.nav-orbit__list :focus-visible {
+  outline-offset: -2px;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.asset-wait {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #000;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scene-root {
+  display: contents;
+}
+
+.overlay {
+  touch-action: pan-y pinch-zoom;
+}
+
+#main {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--text-1);
+  border: 1px solid var(--focus);
+  transform: translateY(-200%);
+  pointer-events: auto;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.intro-hint {
+  position: fixed;
+  left: 50%;
+  bottom: var(--sp-6);
+  z-index: 70;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  text-shadow: 0 0 5px #000, 0 0 10px #000, 0 0 20px rgba(0, 0, 0, 0.9), 0 1px 2px #000;
+  pointer-events: none;
+  animation: intro-hint-in var(--dur-slow) var(--ease-out) 0s backwards;
+}
+
+.intro-hint::before {
+  content: '';
+  position: absolute;
+  inset: -26px -48px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+}
+
+@keyframes intro-hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .intro-hint {
+    bottom: var(--sp-5);
+  }
+  .intro-hint--scroll {
+    bottom: 128px;
+  }
+}
+
+.hint-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hint-fine {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hint {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay *,
+  .overlay *::before,
+  .overlay *::after,
+  .project-orb-html,
+  .project-orb-html * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.overlay[data-motion='paused'] *,
+.overlay[data-motion='paused'] *::before,
+.overlay[data-motion='paused'] *::after {
+  transition: none !important;
+  animation: none !important;
+}
