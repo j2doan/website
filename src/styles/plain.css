@@ -10,8 +10,8 @@
     color: #e6e6e6;
   }
   html[data-plain='on'] .intro-hint::before {
-    clip-path: inset(0 0 12px 0);
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 45%, rgba(0, 0, 0, 0) 72%);
+    inset: -14px -48px;
+    background: radial-gradient(ellipse closest-side at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 64%, rgba(0, 0, 0, 0) 100%);
   }
 
   .overlay[data-plain='page'] > :not(main):not(.skip-link):not(.sr-only) {
