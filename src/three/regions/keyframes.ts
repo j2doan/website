@@ -23,7 +23,7 @@ export const SECTION_CAMERAS: SectionCameraPose[] = POSE_DEFS.map((def) => ({
 }))
 
 export const PROJECTS_INDEX = SECTIONS.findIndex((s) => s.id === 'projects')
-const floorMQs = typeof matchMedia === 'function' ? [matchMedia(PLAIN_MQ), matchMedia('(pointer: coarse)')] : []
+const floorMQs = typeof matchMedia === 'function' ? [matchMedia(PLAIN_MQ)] : []
 export const floorLayout = (): boolean => !floorMQs.some((m) => m.matches)
 export function subscribeFloorLayout(cb: () => void): () => void {
   floorMQs.forEach((m) => m.addEventListener('change', cb))

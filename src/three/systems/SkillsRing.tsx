@@ -20,7 +20,7 @@ const TW = 512
 const TH = 320
 const WIDE = { pos: [11.5, 1.2, 2] as const, scale: 1 }
 const PHONE = { pos: [0, -1.9, 6.2] as const, scale: 0.34 }
-const phoneMQs = typeof matchMedia === 'function' ? [matchMedia(PLAIN_MQ), matchMedia('(pointer: coarse)')] : []
+const phoneMQs = typeof matchMedia === 'function' ? [matchMedia(PLAIN_MQ)] : []
 const isPhone = () => phoneMQs.some((m) => m.matches)
 
 const ALL_SECS = 1.5
