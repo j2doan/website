@@ -22,7 +22,8 @@ export interface ExperienceEntry {
   role: string
   organization: string
   period: string
-  points: string[]
+  about: string
+  link: { href: string; text: string }
 }
 
 export interface Profile {
@@ -32,7 +33,7 @@ export interface Profile {
   tags: string[]
   origin: string
   creditsNote: string
-  contact: { label: string; url: string }[]
+  contact: { label: string; url: string; qr?: string }[]
 }
 
 export interface EducationEntry {
@@ -41,6 +42,7 @@ export interface EducationEntry {
   degree: string
   gpa: string
   expected: string
+  start?: string
 }
 
 export interface PublicationEntry {

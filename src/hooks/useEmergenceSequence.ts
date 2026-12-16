@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useAppStore, type LoadPhase } from '../store/useAppStore'
-
-// ---------------------------------------------------------------------------
-// useEmergenceSequence
-//
-// Cinematic introduction of the hero's emergence sequence:
-// after START the scene opens in CHAOS, then advances
-// FORMATION -> ACTIVATION -> ACCESS on a timer. Any pointer/key gesture during
-// the sequence skips straight to ACCESS so impatient visitors aren't held up.
-// ---------------------------------------------------------------------------
+import { beginIntro, intro, skipIntro } from '../three/introClock'
 
 interface Step {
   phase: LoadPhase
@@ -33,6 +25,10 @@ export function useEmergenceSequence() {
   const start = useCallback(() => {
     clear()
     setLoadPhase('chaos')
+    if (intro.mode !== 'plain') {
+      beginIntro()
+      return
+    }
     STEPS.forEach(({ phase, at }) => {
       timers.current.push(window.setTimeout(() => setLoadPhase(phase), at))
     })
@@ -40,6 +36,10 @@ export function useEmergenceSequence() {
 
   const skip = useCallback(() => {
     clear()
+    if (intro.mode !== 'plain') {
+      skipIntro()
+      return
+    }
     setLoadPhase('access')
   }, [clear, setLoadPhase])
 

@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
-import { useAppStore } from '../store/useAppStore'
-import { clamp01, scrollState } from '../scroll/scroll'
-import { isTransitionLocked } from '../three/transitionLock'
+import { SECTION_ORDER, useAppStore } from '../store/useAppStore'
+import { scrollState } from '../scroll/scroll'
+import { runLocked } from '../three/transitionLock'
 
-// Let elements with their own working vertical scroller consume the wheel
-// instead of treating that input as section navigation.
+const LAST = SECTION_ORDER.length - 1
+const STEP_PX = 40
+const GESTURE_GAP_MS = 200
+
 function isWithinScrollable(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false
   let node: Element | null = target
@@ -28,26 +30,49 @@ export function useScrollStepper() {
   useEffect(() => {
     if (loadPhase !== 'access') return
 
-    // Move through the section timeline as the user scrolls or uses arrows.
-    const stepSection = (delta: number) => {
-      scrollState.target = clamp01(scrollState.target + delta)
-    }
+    let acc = 0
+    let lastWheel = 0
+    let lastStep = 0
+    let lastAbs = 0
+    const stepWhole = (dir: number) =>
+      runLocked(() => {
+        const idx = Math.round(scrollState.target * LAST) + dir
+        if (idx >= 0 && idx <= LAST) scrollState.target = idx / LAST
+      })
 
     const onWheel = (e: WheelEvent) => {
+      if (useAppStore.getState().qrOpen) return
       if (view !== 'overview') return
       if (isWithinScrollable(e.target)) return
-      if (isTransitionLocked()) return
+      if (e.ctrlKey) return
       e.preventDefault()
-      stepSection(e.deltaY * 0.0005)
+      const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY
+      const now = performance.now()
+      const tail = now - lastStep < 900 && now - lastWheel < 150 && Math.abs(px) < 50 && Math.abs(px) <= lastAbs
+      lastAbs = Math.abs(px)
+      if (tail) {
+        lastWheel = now
+        return
+      }
+      if (now - lastWheel > GESTURE_GAP_MS || Math.sign(px) !== Math.sign(acc)) acc = 0
+      lastWheel = now
+      acc += px
+      if (Math.abs(acc) < STEP_PX) return
+      const dir = acc > 0 ? 1 : -1
+      acc = 0
+      lastStep = now
+      stepWhole(dir)
     }
 
     const onKey = (e: KeyboardEvent) => {
+      if (useAppStore.getState().qrOpen) return
       if (view !== 'overview') return
-      if (isTransitionLocked()) return
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return
+      if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && isWithinScrollable(e.target)) return
       const down = e.key === 'ArrowDown' || e.key === 'ArrowRight'
       const up = e.key === 'ArrowUp' || e.key === 'ArrowLeft'
-      if (down) stepSection(0.08)
-      else if (up) stepSection(-0.08)
+      if (!down && !up) return
+      stepWhole(down ? 1 : -1)
     }
 
     window.addEventListener('wheel', onWheel, { passive: false })

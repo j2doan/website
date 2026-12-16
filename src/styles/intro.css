@@ -1,0 +1,31 @@
+.nav-orbit {
+  opacity: var(--nav-p, 1);
+}
+
+.nav-orbit.is-intro .nav-orbit__list {
+  pointer-events: none;
+}
+
+.project-orb__spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(220, 220, 220, 0.3) 35%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-hint.intro-hint--late {
+  opacity: 0;
+  animation: intro-hint-out 0.4s var(--ease-out) backwards;
+}
+
+@keyframes intro-hint-out {
+  from {
+    opacity: 1;
+  }
+}

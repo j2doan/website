@@ -1,10 +1,5 @@
 import { ARTWORK } from '../content/artwork'
 
-/**
- * Collect the URLs that should be warmed before the experience begins.
- * Currently: project artwork images (src/content/artwork.ts). Adding an
- * image there automatically flows through the startup preload.
- */
 function collectImageManifest(): string[] {
   const seen = new Set<string>()
   const urls: string[] = []
@@ -18,7 +13,6 @@ function collectImageManifest(): string[] {
   return urls
 }
 
-/** Preload and decode every manifest image before the scene becomes usable. */
 export function preloadImages(): Promise<void> {
   const urls = collectImageManifest()
   if (urls.length === 0) return Promise.resolve()
@@ -29,8 +23,6 @@ export function preloadImages(): Promise<void> {
           const img = new Image()
           const done = () => resolve()
           img.onload = () => {
-            // Network load does not guarantee that the browser has decoded the
-            // bitmap. Decode now so the project card can paint immediately.
             void img.decode().catch(() => undefined).finally(done)
           }
           img.onerror = done

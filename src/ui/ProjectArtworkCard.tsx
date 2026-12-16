@@ -2,34 +2,35 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Project } from '../content/types'
 import { CATEGORY_LABEL } from './meta'
 import { ARTWORK } from '../content/artwork'
+import { isPlain } from './usePlainLayout'
 
 const CARD_WIDTH = 290
-const SIDE_MARGIN = 24
-const PANEL_MAX_WIDTH = 460
 const REQUIRED_GAP = 56
 const STAGE_LEFT = 0.75
+const STAGE_LEFT_WIDE = 0.44
 
-/**
- * Decide where the artwork can live based on the space actually available,
- * not a hardcoded breakpoint: as long as a centered card clears the
- * bottom-left project panel (plus a gap) it stays on its center stage;
- * otherwise it folds into the panel body.
- */
 export function useArtworkPlacement(): 'center' | 'panel' {
-  const [mode, setMode] = useState<'center' | 'panel'>(() => decide(window.innerWidth))
+  const [mode, setMode] = useState<'center' | 'panel'>(decide)
   useEffect(() => {
-    const onResize = () => setMode(decide(window.innerWidth))
+    const onResize = () => setMode(decide())
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
   return mode
 }
 
-function decide(viewportWidth: number): 'center' | 'panel' {
-  const panelLeft = SIDE_MARGIN
-  const panelWidth = Math.min(PANEL_MAX_WIDTH, viewportWidth - 48)
-  const panelRight = panelLeft + panelWidth
-  const cardLeft = viewportWidth * STAGE_LEFT - CARD_WIDTH / 2
+function decide(): 'center' | 'panel' {
+  const probe = document.createElement('section')
+  probe.className = `project-panel project-panel--detail`
+  probe.setAttribute('aria-hidden', 'true')
+  probe.style.visibility = 'hidden'
+  probe.style.pointerEvents = 'none'
+  document.body.appendChild(probe)
+  const box = probe.getBoundingClientRect()
+  const panelRight = box.right
+  probe.remove()
+  if (!isPlain()) return window.innerWidth * STAGE_LEFT_WIDE + CARD_WIDTH / 2 + REQUIRED_GAP <= box.left ? 'center' : 'panel'
+  const cardLeft = window.innerWidth * STAGE_LEFT - CARD_WIDTH / 2
   return cardLeft >= panelRight + REQUIRED_GAP ? 'center' : 'panel'
 }
 
@@ -48,7 +49,6 @@ export function ProjectArtworkCard({
   const caption = art?.caption || `${CATEGORY_LABEL[project.category]} · ${project.year}`
   const rootRef = useRef<HTMLDivElement>(null)
 
-  // Mouse parallax: nudge the 3D tilt toward the cursor. Decorative only.
   useEffect(() => {
     if (compact) return
     const root = rootRef.current
@@ -76,7 +76,6 @@ export function ProjectArtworkCard({
       ref={rootRef}
       className={classes.join(' ')}
       style={style}
-      aria-hidden="true"
     >
       {!compact && <div className="art-card__glow" aria-hidden="true" />}
       <div className="art-card__stack">
@@ -87,9 +86,12 @@ export function ProjectArtworkCard({
         )}
         <div className="art-card__tilt">
           <div className="art-card__glass">
-            <div className={src ? 'art-card__art' : 'art-card__art art-card__art--ph'}>
+            <div
+              className={src ? 'art-card__art' : 'art-card__art art-card__art--ph'}
+              {...(src ? {} : { role: 'img', 'aria-label': title })}
+            >
               {src ? (
-                <img src={src} alt="" decoding="sync" fetchPriority="high" />
+                <img src={src} alt={title} decoding="sync" style={art?.focus ? { objectPosition: art.focus } : undefined} {...{ fetchpriority: 'high' }} />
               ) : (
                 <>
                   <span className="art-card__ph-index">
@@ -100,11 +102,17 @@ export function ProjectArtworkCard({
                 </>
               )}
             </div>
-            <div className="art-card__info">
+            <div className="art-card__info" aria-hidden="true">
+              <div className="art-card__idx" />
               <div className="art-card__title">{title}</div>
               <div className="art-card__caption">{caption}</div>
             </div>
           </div>
+          {!compact && src && (
+            <div className="art-card__mirror" aria-hidden="true">
+              <img src={src} alt="" decoding="sync" style={art?.focus ? { objectPosition: art.focus } : undefined} />
+            </div>
+          )}
         </div>
       </div>
       {!compact && <div className="art-card__ripple" aria-hidden="true" />}

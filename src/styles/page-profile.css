@@ -1,0 +1,176 @@
+.scene-root canvas {
+  transition: filter 900ms var(--ease-out, ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-root canvas {
+    transition: none;
+  }
+}
+
+.project-orb-html {
+  transition: opacity 900ms var(--ease-out, ease);
+}
+
+.pf-hero {
+  position: fixed;
+  left: var(--nav-safe-left);
+  right: var(--nav-safe-right);
+  top: 0;
+  bottom: var(--nav-safe-bottom);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 0;
+  box-sizing: border-box;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms var(--ease-out, ease), visibility 0s linear 500ms;
+}
+
+.pf-hero[data-show] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 600ms var(--ease-out, ease) 250ms;
+}
+
+.pf-hero {
+}
+
+
+.pf-hero {
+  --pf-fs: clamp(30px, calc((100vw - var(--nav-safe-left) - var(--nav-safe-right) - 48px) / (var(--pf-chars, 15) * 0.68)), 150px);
+}
+
+.pf-hero__headwrap {
+  position: relative;
+  font-size: var(--pf-fs);
+  padding: 0.4em 0.6em;
+  margin: -0.4em -0.6em;
+}
+
+.pf-hero__headline {
+  margin: -0.4em -0.6em;
+  padding: 0.4em 0.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: var(--pf-fs);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero,
+  .pf-hero[data-show] {
+    transition: none;
+  }
+}
+
+html[data-motion='paused'] .pf-hero {
+  transition: none;
+}
+
+.overlay .section-info-stage.section-info-stage.is-hero:has(.pf-body)::before {
+  display: none;
+}
+
+.overlay .section-info-stage.section-info-stage.is-hero:has(.pf-body) .section-info {
+  inset: 0 var(--nav-safe-right) var(--nav-safe-bottom) var(--nav-safe-left);
+  width: auto;
+  padding: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.pf-body {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 1179px), (max-height: 650px), (min-aspect-ratio: 5/2) and (max-height: 680px) {
+  .overlay .section-info-stage.section-info-stage:has(.pf-body) .section-stepper {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .pf-hero {
+    --pf-fs: min(clamp(30px, calc((100vw - var(--nav-safe-left) - var(--nav-safe-right) - 48px) / (var(--pf-chars, 15) * 0.68)), 150px), 24vh);
+  }
+}
+
+.pf-hero[data-burn] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.pf-hero[data-held] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.pf-burnfx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pf-hero[data-burn-fx] .pf-hero__headline {
+  opacity: 0;
+}
+
+.pf-sig-anchor {
+  position: relative;
+  height: 0;
+}
+.pf-sig {
+  position: absolute;
+  right: -0.13em;
+  top: 0.06em;
+  width: 1.15em;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.pf-sig[data-mode='hidden'] { visibility: hidden; }
+@media (max-width: 720px) {
+  .pf-sig {
+    width: 2.6em;
+    right: 0;
+    top: 0.3em;
+  }
+}
+.pf-sig mask path {
+  stroke-dasharray: var(--len) 99999;
+  stroke-dashoffset: 0;
+}
+.pf-sig[data-mode='draw'] mask path {
+  animation: pf-sig-draw var(--dur) var(--ease) var(--delay) both paused;
+}
+@keyframes pf-sig-draw {
+  from { stroke-dashoffset: calc((var(--len) + 30) * 1px); }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-sig[data-mode='draw'] mask path { animation: none; }
+}

@@ -1,0 +1,92 @@
+[data-vectorheart='on'] .section-info__backdrop::before,
+[data-vectorheart='on'] .section-info__backdrop::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  animation: vh-draw-a 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+[data-vectorheart='on'][data-vh-flip='1'] .section-info__backdrop::before,
+[data-vectorheart='on'][data-vh-flip='1'] .section-info__backdrop::after {
+  animation-name: vh-draw-b;
+}
+
+[data-vectorheart='on'] .section-info__backdrop::before {
+  inset: -12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 6% 0 / 14% 2px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 0 0 / 15px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 0 0 / 1px 15px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 100% 0 / 15px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 100% 0 / 1px 15px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 0 100% / 15px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 0 100% / 1px 15px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 100% 100% / 15px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) 100% 100% / 1px 15px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 6px, transparent 6px 11px) 30% 100% / 40% 1px no-repeat;
+  background-origin: border-box;
+}
+
+[data-vectorheart='on'] .section-info__backdrop::after {
+  inset: -42px -12px -34px -12px;
+  content: '';
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 3px, rgba(255, 255, 255, 0.4) 3px 5px, transparent 5px 9px, rgba(255, 255, 255, 0.4) 9px 10px, transparent 10px 12px) 0 100% / 34% 9px no-repeat;
+}
+
+@keyframes vh-draw-a { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes vh-draw-b { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+[data-vectorheart='on'] .pp-layer--2::before,
+[data-vectorheart='on'] .pp-layer--2::after,
+[data-vectorheart='on'] .pp-layer--3::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  animation: vh-draw-a 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+[data-vectorheart='on'] .pp-layer--2::before {
+  inset: -10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 0 0 / 13px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 0 0 / 1px 13px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 100% 0 / 13px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 100% 0 / 1px 13px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 0 100% / 13px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 0 100% / 1px 13px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 100% 100% / 13px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 100% 100% / 1px 13px no-repeat;
+  background-origin: border-box;
+}
+
+[data-vectorheart='on'] .pp-layer--2::after {
+  left: 6%;
+  right: 40%;
+  bottom: -30px;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 3px, rgba(255, 255, 255, 0.4) 3px 5px, transparent 5px 9px, rgba(255, 255, 255, 0.4) 9px 10px, transparent 10px 12px) 0 0 / 40% 9px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 6px, transparent 6px 11px) 0 100% / 100% 1px no-repeat;
+}
+
+[data-vectorheart='on'] .pp-layer--3::after {
+  left: -154px;
+  bottom: calc(100% + 18px);
+  content: var(--vh-pcode);
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  [data-vectorheart='on'] .pp-layer--2::after { display: none; }
+}
+
+@media (max-width: 720px) {
+  [data-vectorheart='on'] .section-info__backdrop::after,
+  [data-vectorheart='on'] .pp-layer--3::after { text-indent: 16px; }
+}

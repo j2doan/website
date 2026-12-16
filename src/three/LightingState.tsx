@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { scrollState } from '../scroll/scroll'
+import { visualProgress } from '../scroll/scroll'
 import { sampleSectionVisual } from './regions/keyframes'
+import { BEATS, intro, ramp, smooth } from './introClock'
 
 export function LightingState() {
   const ambientRef = useRef<THREE.AmbientLight>(null)
@@ -17,7 +18,7 @@ export function LightingState() {
   })
 
   useFrame(({ scene }, dt) => {
-    const target = sampleSectionVisual(scrollState.current)
+    const target = sampleSectionVisual(visualProgress())
     const s = current.current
     const k = 1 - Math.exp(-dt * 1.4)
 
@@ -28,9 +29,10 @@ export function LightingState() {
     s.keyPos.lerp(target.keyPosition, k)
     s.bg.lerp(target.bg, k)
 
-    if (ambientRef.current) ambientRef.current.intensity = s.ambient
+    const lift = intro.mode === 'plain' ? 1 : 0.15 + 0.85 * smooth(ramp(intro.t, BEATS.figStart, BEATS.figEnd))
+    if (ambientRef.current) ambientRef.current.intensity = s.ambient * lift
     if (keyRef.current) {
-      keyRef.current.intensity = s.keyIntensity
+      keyRef.current.intensity = s.keyIntensity * lift
       keyRef.current.color.copy(s.keyColor)
       keyRef.current.position.copy(s.keyPos)
     }

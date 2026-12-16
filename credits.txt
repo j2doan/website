@@ -1,11 +1,11 @@
-PORTFOLIO CREDITS
+WEBSITE CREDITS
 =================
 
 The following media belongs to its respective creators and rights holders.
-It is used here for a small personal portfolio project, is not presented as
+It is used here for a small personal website project, is not presented as
 original work, and will be replaced if a rights holder requests removal.
 
-For concerns, corrections, or removal requests, please contact the portfolio
+For concerns, corrections, or removal requests, please contact the website
 owner through the contact information provided on the site.
 
 
@@ -13,7 +13,7 @@ owner through the contact information provided on the site.
 HUMANOID REFERENCE MESH
 -----------------------
 
-Male Body SubD Mesh by Julius
+Male Body SubD Mesh
 https://opengameart.org/content/male-body-subd-mesh
 
 
@@ -21,29 +21,26 @@ https://opengameart.org/content/male-body-subd-mesh
 PROJECT ARTWORK
 ---------------
 
-DSCForge
-https://stockcake.com/i/floating-forge-tools_3740221_1787957
+DSCForge (current)
+https://wallpics.app/wallpaper/4k-mystic-cosmos-wallpapers-60612
 
-Wildfire
+Drone (current)
+https://letsbackflip.com/master-the-art-of-stunning-video-with-drone-top-tips-for-beginners/
+
+DataJam (current, code photo)
+https://www.pexels.com/photo/monitor-displaying-lines-of-code-6424583/
+
+Wildfire (Interactive Wildfire Narrative Website)
 https://abcnews.com/US/trial-underway-man-accused-starting-devastating-palisades-fire/story?id=133626707
-
-Geo
-https://www.space.com/the-universe/climate-change/images-from-space-show-devastation-of-raging-los-angeles-fires
-
-Amazon
-https://www.pexels.com/photo/amazon-prime-package-on-the-porch-put-upside-down-16158536/
 
 Goodreads
 https://www.rawpixel.com/image/16682990/flower-wallpaper-flowers-book-light
 
-Quoridor
-https://www.amazon.com/GIGAMIC-GCQO-FR-Quoridor-Classic/dp/B085L2D94L
+Candy Event (current, self provided image)
+Self provided.
 
-Event
-https://loveecru.com/products/nordic-rotating-desk-calendar
-
-NLP
-https://www.artificial-intelligence.blog/terminology/natural-language-processing
+Quoridor KitPvP (current)
+https://thefriendlyboardgamer.wordpress.com/2022/04/04/quoridor-final-thoughts/
 
 
 

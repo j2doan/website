@@ -1,0 +1,4 @@
+.overlay:is([data-tier='medium'], [data-tier='low']) :is(.art-card__glass, .art-card__glass--back, .project-panel) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

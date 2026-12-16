@@ -1,14 +1,3 @@
-// ---------------------------------------------------------------------------
-// Central section registry.
-//
-// Single source of truth for every section: order, UI labels, keyboard
-// shortcut, kinetic background word, camera pose, and lighting/bg treatment.
-//
-// Adding a new section (future): push one SectionDef here. Nav, camera,
-// lighting, KineticType, keyboard shortcuts, and indices all derive from this
-// list automatically — do NOT hardcode section counts or positions elsewhere.
-// ---------------------------------------------------------------------------
-
 export type SectionId =
   | 'profile'
   | 'education'
@@ -20,20 +9,18 @@ export type SectionId =
 
 export interface SectionDef {
   id: SectionId
-  /** UI title shown in nav / panel header. */
   title: string
-  /** Subtitle shown under the panel header. */
+  navLabel?: string
   subtitle: string
-  /** Oversized editorial word rendered by KineticType for this section. */
   kineticWord_top: string
   kineticWord_bottom: string
-  /** Cinematic camera pose for this section (must stay exact once tuned). */
   camera: {
     position: [number, number, number]
     target: [number, number, number]
     fov: number
+    roll?: number
+    viewShift?: [number, number]
   }
-  /** Lighting + background treatment for this section. */
   visual: {
     ambient: number
     keyColor: string
@@ -44,10 +31,25 @@ export interface SectionDef {
   }
 }
 
+export const DEFAULT_CAMERAS: Record<SectionId, SectionDef['camera']> = {
+  profile: { position: [0, -1.8, 8.6], target: [0, 1.9, 0], fov: 46, roll: 0.03 },
+  education: { position: [3.2, -1.2, 8.5], target: [0, 1.6, 0], fov: 42, roll: 0.04, viewShift: [-170, 0] },
+  publications: { position: [0.9, 3.5, 3.1], target: [0.2, 3.0, 0], fov: 42, roll: -0.05, viewShift: [-540, 0] },
+  experience: { position: [2.6, 5.0, -6.8], target: [-1.6, 3.4, 1.0], fov: 40 },
+  projects: { position: [0, 12.5, 3.0], target: [0, 0, -0.4], fov: 50, viewShift: [400, 0] },
+  skills: { position: [-1.6, 1.6, 9.2], target: [3.4, 1.9, 0], fov: 46 },
+  linktree: { position: [5, 0.785, 3], target: [2.5, 1.185, 0.6], fov: 30 },
+}
+
+export const LINKTREE_BADGE_CAMERA: SectionDef['camera'] = { position: [1.974, 3.4, 6.207], target: [-1.628, 3.3, 1.161], fov: 32.8, roll: 0, viewShift: [222.9, 204.2] }
+export const LINKTREE_BADGE_PHONE_CAMERA: SectionDef['camera'] = { position: [0, 1.9, 7.5], target: [0, 1.7, 0], fov: 34 }
+export const SKILLS_PHONE_CAMERA: SectionDef['camera'] = { position: [0, 0.6, 14], target: [0, -0.6, 0], fov: 46 }
+
 export const SECTIONS: SectionDef[] = [
   {
     id: 'profile',
     title: 'PROFILE',
+    navLabel: 'Profile',
     subtitle: 'About me.',
     kineticWord_top: '                                    DATA',
     kineticWord_bottom: '                                    SCIENCE',
@@ -64,9 +66,10 @@ export const SECTIONS: SectionDef[] = [
   {
     id: 'education',
     title: 'EDUCATION',
+    navLabel: 'Edu',
     subtitle: 'Academic background.',
     kineticWord_top: '',
-    kineticWord_bottom: '              ACADEMIC',
+    kineticWord_bottom: '',
     camera: { position: [6.0, 2.4, 6.5], target: [0, 2.5, 0], fov: 45 },
     visual: {
       ambient: 0.34,
@@ -80,6 +83,7 @@ export const SECTIONS: SectionDef[] = [
   {
     id: 'publications',
     title: 'PUBLICATIONS',
+    navLabel: 'Papers',
     subtitle: 'Research and papers.',
     kineticWord_top: '',
     kineticWord_bottom: 'RESEARCH',
@@ -96,6 +100,7 @@ export const SECTIONS: SectionDef[] = [
   {
     id: 'experience',
     title: 'EXPERIENCE',
+    navLabel: 'Work',
     subtitle: 'Career history.',
     kineticWord_top: '',
     kineticWord_bottom: 'CAREER',
@@ -112,6 +117,7 @@ export const SECTIONS: SectionDef[] = [
   {
     id: 'projects',
     title: 'PROJECTS',
+    navLabel: 'Builds',
     subtitle: 'A collection of interests.',
     kineticWord_top: '',
     kineticWord_bottom: '                                      CREATIVE',
@@ -128,6 +134,7 @@ export const SECTIONS: SectionDef[] = [
   {
     id: 'skills',
     title: 'SKILLS',
+    navLabel: 'Skills',
     subtitle: 'Core proficiencies.',
     kineticWord_top: '',
     kineticWord_bottom: '                                                                             ABILITY',
@@ -144,6 +151,7 @@ export const SECTIONS: SectionDef[] = [
   {
     id: 'linktree',
     title: 'LINK TREE',
+    navLabel: 'Links',
     subtitle: 'Stay connected.',
     kineticWord_top: '',
     kineticWord_bottom: '                                                      NETWORK',
@@ -159,7 +167,6 @@ export const SECTIONS: SectionDef[] = [
   },
 ]
 
-/** Ordered ids — drives nav, camera interpolation, scroll mapping. */
 export const SECTION_ORDER: SectionId[] = SECTIONS.map((s) => s.id)
 
 export function formatSectionIndex(position: number): string {

@@ -1,0 +1,119 @@
+.pgs__ctl {
+  position: absolute;
+  left: 42vw;
+  right: var(--nav-safe-right);
+  bottom: 6vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .pgs__ctl {
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--nav-safe-bottom) + 10px);
+  }
+}
+
+.overlay .section-info-stage:has(.pgs) .sx-ghost {
+  display: none !important;
+}
+/* position: fixed must not be re-anchored by the page entrance transform. */
+.sx-body > .pgs {
+  animation: none !important;
+  transform: none !important;
+}
+
+.pgs__go {
+  position: relative;
+  min-width: 190px;
+  min-height: 56px;
+  margin: 0 0 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #050505;
+}
+.pgs__go-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 28px;
+  box-sizing: border-box;
+  background: #f2f2f2;
+  box-shadow: 8px 7px 0 #000;
+  transform: skewX(-9deg);
+  transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.pgs__go-plate::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #fff;
+  opacity: 0;
+  animation: pgs-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.pgs__go-label {
+  display: inline-block;
+  transform: skewX(9deg);
+  font: 900 italic 17px / 1 var(--font-display);
+  letter-spacing: var(--ls-display);
+  white-space: nowrap;
+}
+.pgs__go:hover .pgs__go-plate {
+  background: #fff;
+  box-shadow: 11px 9px 0 #000;
+}
+.pgs__go:active .pgs__go-plate {
+  box-shadow: 4px 3px 0 #000;
+}
+.pgs__go:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+}
+.pgs__go--exit .pgs__go-plate {
+  background: #1b1b1b;
+  box-shadow: 8px 7px 0 #000, inset 0 0 0 2px #f2f2f2;
+}
+.pgs__go--exit:hover .pgs__go-plate {
+  background: #2e2e2e;
+}
+.pgs__go--exit .pgs__go-plate::after {
+  display: none;
+}
+.pgs__go--exit {
+  color: #f2f2f2;
+}
+@keyframes pgs-pulse {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  62% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12, 1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgs__go-plate,
+  .pgs__go-plate::after {
+    transition: none;
+    animation: none;
+  }
+}
+.overlay[data-motion='paused'] .pgs__go-plate,
+.overlay[data-motion='paused'] .pgs__go-plate::after {
+  transition: none !important;
+  animation: none !important;
+}
